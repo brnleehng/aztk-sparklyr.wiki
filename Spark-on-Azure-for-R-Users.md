@@ -61,7 +61,7 @@ This command will automatically use the contents that we modified in `.aztk/clus
 ### Create cluster through R
 
 
-## Interact with PySpark
+## Interact with Sparklyr
 
 After you've run your `aztk spark cluster create` command, you will need to wait a few minutes for your cluster to be ready.
 
