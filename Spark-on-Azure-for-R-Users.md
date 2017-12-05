@@ -55,7 +55,7 @@ You can also create a cluster through R, using the Rstudio's package 'reticulate
 ``` R
 library("reticulate")
 
-aztk <- import("aztk_sdk.spark")
+aztk <- import("aztk.spark")
 
 # set your secrets
 secrets_config <- aztk$models$SecretsConfiguration(
