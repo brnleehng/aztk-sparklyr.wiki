@@ -1,12 +1,12 @@
 # How to use SparklyR on Azure with AZTK
 
-This document is a guide for how to create an Apache Spark cluster for the PySpark user. In this tutorial, we install and setup Anaconda3-5.0.0 (python3.6.2), a Jupyter Notebook, and (optionally) mmlspark for you. 
+This document is a guide for how to create an Apache Spark cluster for an R user. In this tutorial, we install and setup Rstudio Server. 
 
 This guide **does not** require any knowledge about Azure or cloud infrastructure.
 
 The goal for this tutorial is to:
-- Provision a Spark cluster to use PySpark with 
-- To interact with said Spark cluster with a Jupyter Notebook
+- Provision a Spark cluster to use R with 
+- To interact with said Spark cluster with a RStudio Server
 - To achieve the above goals quickly, cheaply, and easily
 
 For this tutorial, we assume that you have the following requirements:
@@ -31,9 +31,9 @@ To provision your Spark cluster for Pyspark, you will need to edit `.aztk/cluste
 # .aztk/cluster.yaml
 
 ...
-docker_repo: jiata/aztk-python:0.1.0-spark2.2.0-python3.6.2
+docker_repo: aztk/r-base:spark2.2.0
 custom_scripts:
-  - script: custom-scripts/jupyter.sh
+  - script: custom-scripts/rstudio_server.sh
     runOn: master
 ...
 ```
