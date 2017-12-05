@@ -50,13 +50,16 @@ spark.jars.packages    Azure:mmlspark:0.10
 ...
 ```
 
-### Create cluster
+### Create cluster through command-line
 
 You can now run the __aztk__ cluster create command:
 ```sh
 aztk spark cluster create --id <my_spark_cluster> --size 10 
 ```
 This command will automatically use the contents that we modified in `.aztk/cluster.yaml` (and `.aztk/spark-defaults.conf`).
+
+### Create cluster through R
+
 
 ## Interact with PySpark
 
