@@ -25,7 +25,7 @@ For this tutorial, please copy the folder [`aztk/custom-scripts`](https://github
 
 ### Set up your Spark cluster with the aztk/r-base Docker image and a custom script
 
-To provision your Spark cluster for Pyspark, you will need to edit `.aztk/cluster.yaml`. You need to set the parameters `docker_repo` and `custom_scripts` as follows:
+To provision your Spark cluster for R users, you will need to edit `.aztk/cluster.yaml`. You need to set the parameters `docker_repo` and `custom_scripts` as follows:
 ```yaml
 
 # .aztk/cluster.yaml
@@ -37,11 +37,11 @@ custom_scripts:
     runOn: master
 ...
 ```
-This will tell AZTK to use the __aztk-python__ image to build your cluster as well as configure Jupyter Notebook to run seamlessly after the cluster is set up. _This requires `custom-scripts/jupyter.sh` to be a valid path from your working directory_
+This will tell AZTK to use the __aztk/r-base__ image to build your cluster as well as configure Rstudio Server to run seamlessly after the cluster is set up. _This requires `custom-scripts/rstudio_server.sh` to be a valid path from your working directory_
 
 Feel free to modify the other parameters as needed.
 
-### Create cluster through command-line
+### Create cluster through command-line (recommended)
 
 You can now run the __aztk__ cluster create command:
 ```sh
@@ -56,7 +56,7 @@ This command will automatically use the contents that we modified in `.aztk/clus
 
 After you've run your `aztk spark cluster create` command, you will need to wait a few minutes for your cluster to be ready.
 
-Once it is ready, you can use the following command to ssh into your cluster's master node. This command will also port forward the necessary ports to start using Jupyter and the standard Spark UIs:
+Once it is ready, you can use the following command to ssh into your cluster's master node. This command will also port forward the necessary ports to start using RStudio Server and the standard Spark UIs:
 ```sh
 aztk spark cluster ssh --id <my_spark_cluster>
 ```
