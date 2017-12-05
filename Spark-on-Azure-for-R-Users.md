@@ -50,7 +50,35 @@ aztk spark cluster create --id <my_spark_cluster> --size 10
 This command will automatically use the contents that we modified in `.aztk/cluster.yaml` (and `.aztk/spark-defaults.conf`).
 
 ### Create cluster through R
+You can also create a cluster through R, using the Rstudio's package 'reticulate'. **Note** You will still be required to have Python installed. 
 
+``` R
+library("reticulate")
+
+aztk <- import("aztk_sdk.spark")
+
+# set your secrets
+secrets_config <- aztk$models$SecretsConfiguration(
+  batch_account_name = "batch_account_name",
+  batch_account_key = "batch_account_key=",
+  batch_service_url = "batch_account_url",
+  storage_account_name = "azure_storage_name",
+  storage_account_key = "azure_storage_key"
+)
+
+# create a client
+client <- aztk$Client(secrets_config)
+
+# configure a cluster
+cluster_config = aztk$models$ClusterConfiguration(
+    cluster_id="aztk_sparklyr",
+    vm_low_pri_count=2,
+    vm_size="standard_a1"
+  )
+
+# create the cluster
+cluster <- client$create_cluster(cluster_config)
+```
 
 ## Interact with Sparklyr
 
