@@ -66,8 +66,8 @@ Once you've ssh'ed in, you'll be in the master node of your cluster. You can sim
 
 Once you've ssh'ed in, you can also visit `localhost:8080` to see the SparkUI and monitor the state of your cluster.
 
-### Interact with Jupyter Notebook
+### Interact with RStudio Server
 
-Optionally, you can use Jupyter Notebook to interact with your cluster. On your local machine, open up your favorite browser and go to `localhost:8888` to use Jupyter. When creating a new file, select __PySpark__ to automatically load your SparkSession into the variable `spark`.
+Optionally, you can use RStudio Server to interact with your cluster. On your local machine, open up your favorite browser and go to `localhost:8787` to use RStudio Server. We have created a default user 'rstudio' with 'rstudio' as the password.
 
 ![jupyter setup](https://github.com/Azure/aztk/blob/master/docs/misc/PySpark%20Jupypter%20(wiki).png)
