@@ -41,15 +41,6 @@ This will tell AZTK to use the __aztk-python__ image to build your cluster as we
 
 Feel free to modify the other parameters as needed.
 
-### (Optional) Set up [mmlspark](https://github.com/Azure/mmlspark)
-
-To install __mmlspark__, you will need to add the following line into at the end of `.aztk/spark-defaults.conf`:
-```conf
-...
-spark.jars.packages    Azure:mmlspark:0.10 
-...
-```
-
 ### Create cluster through command-line
 
 You can now run the __aztk__ cluster create command:
@@ -80,12 +71,3 @@ Once you've ssh'ed in, you can also visit `localhost:8080` to see the SparkUI an
 Optionally, you can use Jupyter Notebook to interact with your cluster. On your local machine, open up your favorite browser and go to `localhost:8888` to use Jupyter. When creating a new file, select __PySpark__ to automatically load your SparkSession into the variable `spark`.
 
 ![jupyter setup](https://github.com/Azure/aztk/blob/master/docs/misc/PySpark%20Jupypter%20(wiki).png)
-
-### (Optional) Start using mmlspark!
-
-In your Jupyter Notebook, you can start using mmlspark by simply importing the library:
-
-```python
-import mmlspark
-...
-```
