@@ -91,8 +91,12 @@ aztk spark cluster ssh --id <my_spark_cluster>
 
 Once you've ssh'ed in, you'll be in the master node of your cluster. You can open up your favorite browser and go to `localhost:8787` to use RStudio Server. We have created a default user 'rstudio' with 'rstudio' as the password.
 
+### Connecting to your cluster
 ```R
-
+library(sparklyr)
+# Getting ip address of the master node
+address <- paste0("spark://", system("hostname -i", intern = TRUE), ":7077")
+sc <- spark_connect(master = address)
 ```
 
 ![PySpark-Shell](https://github.com/Azure/aztk/blob/master/docs/misc/PySpark%20Shell%20(wiki).png)
