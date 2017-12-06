@@ -94,9 +94,11 @@ Once you've ssh'ed in, you'll be in the master node of your cluster. You can ope
 ### Connecting to your cluster
 ```R
 library(sparklyr)
+
 # Getting ip address of the master node
-address <- paste0("spark://", system("hostname -i", intern = TRUE), ":7077")
-sc <- spark_connect(master = address)
+cluster_url <- paste0("spark://", system("hostname -i", intern = TRUE), ":7077")
+
+sc <- spark_connect(master = cluster_url)
 ```
 
 ![PySpark-Shell](https://github.com/Azure/aztk/blob/master/docs/misc/PySpark%20Shell%20(wiki).png)
