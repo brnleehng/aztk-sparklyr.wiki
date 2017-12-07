@@ -101,6 +101,6 @@ cluster_url <- paste0("spark://", system("hostname -i", intern = TRUE), ":7077")
 sc <- spark_connect(master = cluster_url)
 ```
 
-![PySpark-Shell](https://github.com/Azure/aztk/blob/master/docs/misc/PySpark%20Shell%20(wiki).png)
+Once you've connected to your sparklyr, you can visit `localhost:8080` to see the SparkUI and monitor the state of your cluster.
 
-Once you've ssh'ed in, you can also visit `localhost:8080` to see the SparkUI and monitor the state of your cluster.
+For more information about using sparklyr, here's the [link](https://spark.rstudio.com/).
